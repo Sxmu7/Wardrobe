@@ -152,7 +152,7 @@ export default function ClosetPage() {
     <div>
       <div className="page-header">
         <h1>{greeting()}{name ? `, ${name}` : ''} 👋</h1>
-        <p>Du hast {items.length} Kleidungsstuecke in deinem Schrank.</p>
+        <p>Dein Stil. Jeden Tag. · {items.length} Teile</p>
       </div>
 
       {weather && (
