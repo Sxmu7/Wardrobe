@@ -16,7 +16,7 @@ export default function AppShell({ children }) {
     if(embedded&&['dark','light'].includes(initial))setStoredTheme(initial);else applyTheme(getStoredTheme());
     const receive=e=>{if(e.origin==='https://my-life-orcin-five.vercel.app'&&e.source===window.parent&&e.data?.type==='MY_LIFE_THEME'&&['light','dark'].includes(e.data.theme))setStoredTheme(e.data.theme)};
     window.addEventListener('message',receive);
-    if(embedded)document.documentElement.dataset.embedded='true';
+    if(embedded){document.documentElement.dataset.embedded='true';if(query.get('skipIntro')==='1')setPhase(localStorage.getItem('kleiderschrank_onboarding_done')==='1'?'app':'onboarding')}
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
